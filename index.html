@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>XV de Cami • Invitación</title>
+  <meta name="description" content="Invitación digital · XV" />
+
+  <style>
+    :root{
+      --bg0:#06080d;
+      --bg1:#0b1220;
+      --bg2:#0f172a;
+
+      --glass: rgba(255,255,255,.075);
+      --border: rgba(255,255,255,.14);
+
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+
+      --silver1:#e8edf5;
+      --silver2:#b9c2d1;
+
+      --green1:#22c55e;
+      --petrol:#0ea5a4;
+
+      --shadow: 0 26px 80px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 18% 10%, rgba(232,237,245,.12), transparent 60%),
+        radial-gradient(900px 650px at 82% 18%, rgba(34,197,94,.12), transparent 55%),
+        radial-gradient(800px 600px at 70% 92%, rgba(14,165,164,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1) 42%, var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.16;
+    }
+
+    .wrap{width:min(980px,100%); margin:0 auto; padding:26px 14px 60px}
+    .topbar{
+      display:flex; justify-content:space-between; align-items:center;
+      gap:12px; margin-bottom:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      color:var(--muted);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      font-weight:900;
+      font-size:.78rem;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(90deg, var(--silver1), var(--green1), var(--petrol));
+      box-shadow: 0 0 18px rgba(34,197,94,.22);
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.20);
+      color: var(--muted);
+      font-size:.86rem;
+      user-select:none;
+      white-space:nowrap;
+    }
+
+    .hero{
+      border:1px solid var(--border);
+      background:
+        linear-gradient(135deg, rgba(232,237,245,.12), rgba(34,197,94,.06), rgba(14,165,164,.07)),
+        radial-gradient(900px 420px at 20% 10%, rgba(232,237,245,.10), transparent 60%),
+        radial-gradient(900px 420px at 90% 40%, rgba(34,197,94,.08), transparent 60%),
+        rgba(255,255,255,.03);
+      border-radius: calc(var(--radius) + 8px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      padding: 26px 18px 18px;
+      position:relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-120px -60px auto auto;
+      width:340px;height:340px;
+      background: radial-gradient(circle at 30% 30%, rgba(232,237,245,.20), transparent 60%);
+      transform: rotate(18deg);
+      opacity:.75;
+    }
+
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      align-items:stretch;
+      position:relative;
+      z-index:1;
+    }
+    @media (max-width: 860px){ .heroGrid{grid-template-columns:1fr} }
+
+    .kicker{
+      display:flex; gap:10px; align-items:center;
+      color: var(--muted);
+      font-weight:900;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-size:.78rem;
+    }
+    .kicker .line{
+      height:1px; flex:1;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.26), transparent);
+    }
+
+    .titleRow{
+      display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .big15{
+      font-size: clamp(3.8rem, 7.2vw, 5.4rem);
+      line-height:.86;
+      font-weight:950;
+      letter-spacing:-.04em;
+      background: linear-gradient(180deg, var(--silver1), var(--silver2), rgba(255,255,255,.72));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow: 0 20px 60px rgba(0,0,0,.40);
+    }
+    .heroH1{
+      margin:0;
+      font-size: clamp(2.0rem, 3.6vw, 2.55rem);
+      line-height:1.05;
+      letter-spacing:-.02em;
+    }
+    .muted{color:var(--muted)}
+    .heroSub{
+      margin:10px 0 0;
+      color: var(--muted);
+      font-size:1.03rem;
+      line-height:1.45;
+      max-width:58ch;
+    }
+
+    .ctaRow{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-weight:900;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.20)}
+    .btn:active{transform: translateY(0px) scale(.99)}
+    .btn.primary{
+      border-color: rgba(232,237,245,.28);
+      background: linear-gradient(135deg, rgba(232,237,245,.18), rgba(34,197,94,.10), rgba(14,165,164,.10));
+    }
+    .btn svg{width:18px;height:18px; opacity:.92}
+
+    .card{
+      border:1px solid var(--border);
+      background: var(--glass);
+      border-radius: var(--radius);
+      padding: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .cardTitle{
+      margin:0 0 10px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      font-weight:950;
+      letter-spacing:-.01em;
+    }
+    .cardTitle small{
+      color:var(--muted);
+      font-weight:900;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-size:.72rem;
+    }
+
+    .infoGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 520px){ .infoGrid{grid-template-columns:1fr} }
+    .infoItem{
+      padding:12px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+    }
+    .infoItem .k{
+      color:var(--muted);
+      font-size:.78rem;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-weight:900;
+    }
+    .infoItem .v{
+      margin-top:6px;
+      font-weight:950;
+      font-size:1.02rem;
+      letter-spacing:-.01em;
+    }
+
+    .countRow{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .countBox{
+      min-width:86px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      text-align:center;
+    }
+    .countBox .n{font-weight:950; font-size:1.25rem}
+    .countBox .l{color:var(--muted); font-size:.76rem; letter-spacing:.10em; text-transform:uppercase; font-weight:900}
+
+    .section{
+      margin-top:16px;
+      border:1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 16px 44px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .sectionHeader{
+      padding:14px 16px;
+      background: linear-gradient(135deg, rgba(232,237,245,.10), rgba(34,197,94,.05), rgba(14,165,164,.05));
+      border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+    }
+    .sectionHeader h2{
+      margin:0;
+      font-size:1.05rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .sectionBody{padding:14px 16px}
+
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 860px){ .twoCol{grid-template-columns:1fr} }
+
+    .reserve{
+      background:
+        linear-gradient(135deg, rgba(232,237,245,.14), rgba(34,197,94,.09), rgba(14,165,164,.10)),
+        rgba(255,255,255,.04);
+      border-color: rgba(232,237,245,.22);
+    }
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+    .chip{
+      border-radius:999px;
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      font-weight:900;
+      font-size:.92rem;
+      user-select:none;
+    }
+    .chip.silver{border-color: rgba(232,237,245,.30)}
+    .chip.green{border-color: rgba(34,197,94,.28)}
+    .chip.petrol{border-color: rgba(14,165,164,.34)}
+    .note{margin:10px 0 0; color:var(--muted); line-height:1.55}
+
+    .map{
+      width:100%;
+      height:320px;
+      border:0;
+      border-radius: 18px;
+      overflow:hidden;
+      filter: saturate(1.05) contrast(1.03);
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:18px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.50);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color:var(--text);
+      box-shadow: 0 18px 50px rgba(0,0,0,.55);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      font-weight:900;
+      z-index:999;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-2px);}
+
+    .footer{
+      margin-top:16px;
+      text-align:center;
+      color: var(--muted);
+      font-size:.92rem;
+    }
+
+    /* YouTube hidden */
+    #ytPlayer{
+      position:fixed;
+      width:1px; height:1px;
+      left:-9999px; top:-9999px;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .fadeUp{opacity:0; transform: translateY(10px); animation: up .55s ease forwards}
+    .d1{animation-delay:.05s}
+    .d2{animation-delay:.12s}
+    .d3{animation-delay:.18s}
+    @keyframes up{to{opacity:1; transform:translateY(0)}}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span> Invitación digital · XV</div>
+      <div class="pill">Reservar color: <b style="color:var(--text)">PLATEADO</b></div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="heroGrid">
+        <div>
+          <div class="kicker fadeUp d1">
+            <span>MIS XV</span>
+            <span class="line"></span>
+            <span>DIAMONDS</span>
+          </div>
+
+          <div class="titleRow fadeUp d2">
+            <div class="big15">15</div>
+            <h1 class="heroH1">
+              <span id="nombreCumple">Cami</span><br>
+              <span class="muted">Te invito a compartir una noche inolvidable ✨</span>
+            </h1>
+          </div>
+
+          <p class="heroSub fadeUp d3">¡No faltes!</p>
+
+          <div class="ctaRow fadeUp d3">
+            <a class="btn primary" id="btnConfirmar" href="#" target="_blank" rel="noopener">
+              Confirmar
+            </a>
+
+            <button class="btn" id="btnCalendario" type="button">Agendar</button>
+
+            <a class="btn" href="#ubicacion">Cómo llegar</a>
+          </div>
+        </div>
+
+        <div class="card fadeUp d2">
+          <div class="cardTitle">
+            <span>Detalles</span>
+            <small>—</small>
+          </div>
+
+          <div class="infoGrid">
+            <div class="infoItem">
+              <div class="k">Salón</div>
+              <div class="v" id="lugarTxt">Clahe Eventos – Bernal</div>
+            </div>
+            <div class="infoItem">
+              <div class="k">Fecha</div>
+              <div class="v" id="fechaTxt">Viernes 20/02/2026</div>
+            </div>
+            <div class="infoItem">
+              <div class="k">Horario</div>
+              <div class="v" id="horaTxt">22:00 a 05:00</div>
+            </div>
+            <div class="infoItem">
+              <div class="k">Dirección</div>
+              <div class="v">
+                <span id="dirLinea1Txt">Yapeyú 479</span><br>
+                <span style="color:var(--muted); font-weight:850" id="dirLinea2Txt">Bernal, Buenos Aires</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="countRow" aria-label="Cuenta regresiva">
+            <div class="countBox"><div class="n" id="dd">0</div><div class="l">Días</div></div>
+            <div class="countBox"><div class="n" id="hh">00</div><div class="l">Horas</div></div>
+            <div class="countBox"><div class="n" id="mm">00</div><div class="l">Min</div></div>
+            <div class="countBox"><div class="n" id="ss">00</div><div class="l">Seg</div></div>
+          </div>
+
+          <div class="ctaRow" style="margin-top:12px">
+            <button class="btn primary" id="btnCalendario2" type="button">Agendar</button>
+            <a class="btn" id="btnMaps" href="#" target="_blank" rel="noopener">Abrir Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVA -->
+    <section class="section" id="diamonds">
+      <div class="sectionHeader">
+        <h2>Diamonds</h2>
+        <div class="pill">Reservar colores</div>
+      </div>
+      <div class="sectionBody">
+        <div class="card reserve">
+          <div class="cardTitle">
+            <span>Reservá tu color</span>
+            <small>importante</small>
+          </div>
+
+          <div class="muted" style="line-height:1.5">
+            Por favor, reservar estos colores para la cumpleañera y su mesa principal:
+          </div>
+
+          <div class="chips">
+            <span class="chip silver">Plateado / Gris</span>
+            <span class="chip green">Verde (todos sus tonos)</span>
+            <span class="chip petrol">Incluido verde petróleo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ SOLO NOMBRE DEL TEMA, ARRIBA DE INFO GENERAL -->
+    <section class="section" id="tema">
+      <div class="sectionHeader">
+        <h2>Tema</h2>
+        <div class="pill">Música</div>
+      </div>
+      <div class="sectionBody">
+        <div class="card">
+          <div class="cardTitle">
+            <span id="songName">Rihanna — Diamonds</span>
+            <small>—</small>
+          </div>
+          <div class="note" style="margin:0"> </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO GENERAL -->
+    <section class="section" id="info">
+      <div class="sectionHeader">
+        <h2>Información general</h2>
+        <div class="pill">Ubicación</div>
+      </div>
+      <div class="sectionBody">
+        <div class="twoCol">
+          <div class="card">
+            <div class="cardTitle">
+              <span>Dirección</span>
+              <small>Cómo llegar</small>
+            </div>
+
+            <div class="muted" style="line-height:1.5">
+              <b id="dirLinea1">Yapeyú 479</b><br>
+              <span id="dirLinea2">Bernal, Buenos Aires</span>
+            </div>
+
+            <div class="ctaRow" style="margin-top:12px">
+              <a class="btn primary" id="btnMaps2" href="#" target="_blank" rel="noopener">Abrir en Maps</a>
+              <button class="btn" id="btnCalendario3" type="button">Agregar al calendario</button>
+            </div>
+          </div>
+
+          <div class="card" id="ubicacion">
+            <div class="cardTitle">
+              <span>Mapa</span>
+              <small>Vista</small>
+            </div>
+
+            <iframe class="map" id="mapFrame" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" src="">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGALOS -->
+    <section class="section" id="regalos">
+      <div class="sectionHeader">
+        <h2>Regalos</h2>
+        <div class="pill">Alias</div>
+      </div>
+      <div class="sectionBody">
+        <div class="card">
+          <div class="cardTitle">
+            <span>Alias</span>
+            <small>Copiar</small>
+          </div>
+
+          <p class="note" style="margin:0; white-space:pre-line" id="giftText">
+El regalo más valioso para mi es poder compartir esta noche con vos, celebrando mis 15 años.
+
+Tu compañía será siempre lo más importante, pero si deseas acompañarme con un regalo,
+
+ será bienvenido de la forma que elijas.
+
+
+Para quienes deseen opcion digital:
+          </p>
+
+          <div class="ctaRow" style="margin-top:12px; align-items:center">
+            <div class="pill" style="font-weight:950; color:var(--text)">
+              <span id="aliasTxt">camiiferreyraa.mp</span>
+            </div>
+            <button class="btn primary" id="btnCopiarAlias" type="button">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Hecho con ❤️ para los XV de Cami</div>
+  </div>
+
+  <!-- YouTube hidden -->
+  <div id="ytPlayer"></div>
+  <div class="toast" id="toast">Copiado ✅</div>
+
+  <script>
+    // =========================
+    // DATOS
+    // =========================
+    const EVENT = {
+      nombreCorto: "Cami",
+      lugar: "Clahe Eventos – Bernal",
+      fechaTexto: "Viernes 20/02/2026",
+      horarioTexto: "22:00 a 05:00",
+      dir1: "Yapeyú 479",
+      dir2: "Bernal, Buenos Aires",
+      inicioISO: "2026-02-20T22:00:00",
+      duracionHoras: 7,
+      mapsLink: "https://www.google.com/maps/search/?api=1&query=Yapey%C3%BA%20479%2C%20Bernal%2C%20Buenos%20Aires",
+      whatsappNumero: "5491159595434",
+      whatsappMsg: "Hola! Confirmo asistencia a los XV 🙂",
+      alias: "camiiferreyraa.mp"
+    };
+
+    // YouTube + start
+    const YT_VIDEO_ID = "0-p5EbAsxUM";
+    const START_AT_SECONDS = 10;
+
+    const $ = (id)=>document.getElementById(id);
+
+    // Set textos
+    $("nombreCumple").textContent = EVENT.nombreCorto;
+    $("lugarTxt").textContent = EVENT.lugar;
+    $("fechaTxt").textContent = EVENT.fechaTexto;
+    $("horaTxt").textContent = EVENT.horarioTexto;
+
+    $("dirLinea1").textContent = EVENT.dir1;
+    $("dirLinea2").textContent = EVENT.dir2;
+    $("dirLinea1Txt").textContent = EVENT.dir1;
+    $("dirLinea2Txt").textContent = EVENT.dir2;
+
+    $("aliasTxt").textContent = EVENT.alias;
+
+    // Links
+    $("btnMaps").href = EVENT.mapsLink;
+    $("btnMaps2").href = EVENT.mapsLink;
+    $("btnConfirmar").href = `https://wa.me/${EVENT.whatsappNumero}?text=${encodeURIComponent(EVENT.whatsappMsg)}`;
+
+    // Map embed
+    $("mapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(EVENT.dir1+" "+EVENT.dir2)}&z=16&output=embed`;
+
+    // Countdown
+    const inicio = new Date(EVENT.inicioISO);
+    const pad = (n)=>String(n).padStart(2,"0");
+    function tick(){
+      const now = new Date();
+      let diff = inicio - now;
+      if(diff < 0) diff = 0;
+
+      const s = Math.floor(diff/1000);
+      const d = Math.floor(s/86400);
+      const h = Math.floor((s%86400)/3600);
+      const m = Math.floor((s%3600)/60);
+      const sec = s%60;
+
+      $("dd").textContent = d;
+      $("hh").textContent = pad(h);
+      $("mm").textContent = pad(m);
+      $("ss").textContent = pad(sec);
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Toast
+    const toast = $("toast");
+    let toastTimer = null;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toast.classList.remove("show"), 1400);
+    }
+
+    // Copiar alias
+    $("btnCopiarAlias").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(EVENT.alias);
+        showToast("Copiado ✅");
+      }catch(e){
+        showToast("No se pudo copiar 😅");
+      }
+    });
+
+    // Calendario .ics
+    function toICSDate(d){
+      const z = new Date(d.getTime() - d.getTimezoneOffset()*60000);
+      return z.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+    }
+    function downloadICS(){
+      const start = new Date(EVENT.inicioISO);
+      const end = new Date(start.getTime() + EVENT.duracionHoras*60*60*1000);
+
+      const ics =
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitacion XV//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:${Date.now()}@xv
+DTSTAMP:${toICSDate(new Date())}
+DTSTART:${toICSDate(start)}
+DTEND:${toICSDate(end)}
+SUMMARY:XV de ${EVENT.nombreCorto}
+LOCATION:${EVENT.lugar} - ${EVENT.dir1}, ${EVENT.dir2}
+DESCRIPTION:Confirmación por WhatsApp. Alias: ${EVENT.alias}
+END:VEVENT
+END:VCALENDAR`;
+
+      const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `XV_${EVENT.nombreCorto}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Agendado ✅");
+    }
+
+    $("btnCalendario").addEventListener("click", downloadICS);
+    $("btnCalendario2").addEventListener("click", downloadICS);
+    $("btnCalendario3").addEventListener("click", downloadICS);
+
+    // =========================
+    // YouTube audio hidden + first tap start @ 10s
+    // (sin leyendas en pantalla)
+    // =========================
+    let player = null;
+    let playerReady = false;
+    let startRequested = false;
+    let started = false;
+
+    (function(){
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    })();
+
+    window.onYouTubeIframeAPIReady = function(){
+      player = new YT.Player("ytPlayer", {
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => {
+            playerReady = true;
+            if(startRequested) startMusic();
+          }
+        }
+      });
+    };
+
+    function startMusic(){
+      if(!player || !playerReady || started) return;
+      try{
+        player.unMute();
+        player.setVolume(100);
+        player.seekTo(START_AT_SECONDS, true);
+        player.playVideo();
+        started = true;
+      }catch(e){}
+    }
+
+    function requestStart(){
+      startRequested = true;
+      if(playerReady) startMusic();
+    }
+
+    ["pointerdown","touchstart","click","keydown"].forEach(ev=>{
+      window.addEventListener(ev, requestStart, { once:true, passive:true });
+    });
+  </script>
+</body>
+</html>
